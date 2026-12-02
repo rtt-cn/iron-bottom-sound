@@ -1,0 +1,132 @@
+<div class="ibs-create-layout">
+	<aside class="ibs-scenario-browser" aria-label="剧本简介">
+		<div class="ibs-scenario-browser-title">剧本简介</div>
+		<div id="ibs-scenario-cards" class="ibs-scenario-cards"></div>
+		<div id="ibs-scenario-detail" class="ibs-scenario-detail" aria-live="polite">
+			<div class="ibs-scenario-detail-head">
+				<span id="ibs-scenario-detail-id" class="ibs-scenario-id"></span>
+				<strong id="ibs-scenario-detail-title"></strong>
+			</div>
+			<p id="ibs-scenario-detail-brief"></p>
+			<div class="ibs-scenario-setup-label">初设</div>
+			<p id="ibs-scenario-detail-setup"></p>
+		</div>
+	</aside>
+	<div class="ibs-create-fields">
+<fieldset class="ibs-options">
+	<legend>开房类型</legend>
+	<label><input type="radio" name="opponent" value="pvp" checked> 双人对战</label>
+	<label><input type="radio" name="opponent" value="pve"> 单人 PvE</label>
+</fieldset>
+<fieldset class="ibs-options" id="ibs-pve" hidden disabled>
+	<legend>单人 PvE</legend>
+	<div class="ibs-ai-options">
+		<label for="ibs-player-side">我的阵营</label>
+		<select name="player_side" id="ibs-player-side">
+			<option value="Axis">轴心</option>
+			<option value="Allies">同盟</option>
+		</select>
+		<label for="ibs-difficulty">AI 难度</label>
+		<select name="ai_difficulty" id="ibs-difficulty"></select>
+		<label for="ibs-ai-profile">AI 风格</label>
+		<select name="ai_profile" id="ibs-ai-profile" aria-describedby="ibs-ai-reference"></select>
+	</div>
+	<p id="ibs-ai-reference" aria-live="polite"></p>
+	<p id="ibs-ai-method" class="ibs-help">参考胜率为 RTT 离线换边测试中该 AI 对「标准 · 均衡」的胜局比例。样本为通道行动、圣乔治角、第二次瓜达卡纳尔岛海战，按所选对战模式统计。</p>
+	<p id="ibs-ai-description" class="ibs-help"></p>
+</fieldset>
+<fieldset class="ibs-options">
+	<legend>对战模式</legend>
+	<label><input type="radio" name="mode" value="classic" checked> 经典模式 · 逐舰填写航路</label>
+	<br>
+	<label><input type="radio" name="mode" value="formation"> 编队模式 · 初设纵队，移动时只给领舰下令</label>
+	<p id="ibs-scenario-info" aria-live="polite"></p>
+</fieldset>
+<fieldset class="ibs-options">
+	<legend>可选规则</legend>
+	<label><input type="checkbox" name="radar" value="true"> 雷达</label>
+	<br>
+	<label><input type="checkbox" name="malfunction_66" value="true"> 66 故障</label>
+	<br>
+	<label><input type="checkbox" name="hidden_damage" value="true"> 隐藏战损</label>
+	<br>
+	<label><input type="checkbox" name="searchlights" value="true"> 探照灯</label>
+	<br>
+	<label><input type="checkbox" name="star_shells" value="true"> 照明弹</label>
+	<label><input type="checkbox" name="smoke" value="true"> 烟幕</label>
+	<label><input type="checkbox" name="blind_torpedoes" value="true"> 隐蔽鱼雷 · 主动揭示</label>
+	<p><label for="ibs-fish-detect">敌方鱼雷发现距离</label>
+	<select name="torpedo_detection" id="ibs-fish-detect">
+		<option value="0" selected>不自动发现</option>
+		<option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option>
+		<option value="4">4 格</option><option value="5">5 格</option><option value="6">6 格</option>
+	</select></p>
+	<p><label><input type="checkbox" name="squalls" value="true"> 雨飑</label>
+	<label for="ibs-squall-centers">雨飑中心格</label>
+	<input type="text" id="ibs-squall-centers" name="squall_hexes" maxlength="280" placeholder="用空格或逗号分隔"></p>
+</fieldset>
+<fieldset class="ibs-options">
+	<legend>默认海图</legend>
+	<label><input type="radio" name="map_style" value="day" checked> 白天</label>
+	<label><input type="radio" name="map_style" value="night"> 夜晚</label>
+</fieldset>
+	</div>
+</div>
+<div id="ibs-scenario-preview" class="ibs-scenario-preview" aria-live="polite">
+	<div id="ibs-scenario-preview-map" class="ibs-scenario-preview-map"></div>
+	<div class="ibs-scenario-preview-caption"><strong id="ibs-scenario-preview-title"></strong><span id="ibs-scenario-preview-id"></span></div>
+</div>
+<style>
+	.ibs-create{display:flow-root}
+	article:has(>.ibs-create)>.logo img{display:block;width:100%;height:auto}
+	@media(min-width:500px){
+		article:has(>.ibs-create)>.logo{width:34%;min-width:0;margin:.2rem 0 1rem 1.25rem}
+	}
+	.ibs-options{margin:1em 0;max-width:36em}
+	.ibs-options legend{font-weight:bold}
+	.ibs-options p{margin:.45em 0 0}
+	.ibs-scenarios{display:grid;grid-template-columns:minmax(0,1fr);gap:.35em;max-width:36em}
+	.ibs-scenarios br{display:none}
+	.ibs-scenarios select{max-width:100%}
+	.ibs-ai-options{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.45em .85em;align-items:center;max-width:25em}
+	.ibs-ai-options select{width:100%}
+	.ibs-help{font-size:.86em;line-height:1.45}
+	#ibs-ai-reference{font-weight:700}
+	.ibs-create-layout{display:block}
+	.ibs-create-fields{min-width:0}
+	.ibs-scenario-browser{border:var(--thin-border);background:var(--color-text);padding:.55em;min-width:0;color:var(--color-black);box-shadow:var(--drop-shadow)}
+	.ibs-scenario-browser-title{font-weight:700;margin:0 0 .45em}
+	.ibs-scenario-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em;max-height:14em;overflow:auto;padding-right:.15em}
+	.ibs-scenario-card{display:grid;grid-template-columns:3.2em minmax(0,1fr);grid-template-rows:auto auto;gap:.15em .45em;text-align:left;border:1px solid #888;background:var(--color-table-body);color:var(--color-black);padding:.35em;cursor:pointer;font:inherit}
+	.ibs-scenario-card:hover{background:var(--color-table-stripe)}
+	.ibs-scenario-card.selected{background:var(--color-table-active);outline:2px solid var(--color-focus);outline-offset:-2px}
+	.ibs-scenario-card .ibs-scenario-id{grid-row:1 / span 2}
+	.ibs-scenario-id{display:inline-flex;align-items:center;justify-content:center;width:3.2em;min-height:2.2em;border:1px solid #888;background:var(--color-table-head);color:var(--color-black);font-size:.68em;font-weight:700;letter-spacing:.02em;text-align:center;line-height:1.1;padding:.15em}
+	.ibs-scenario-card-title{font-weight:700;font-size:.9em;line-height:1.25}
+	.ibs-scenario-card-brief{font-size:.78em;line-height:1.35;color:#444}
+	.ibs-scenario-thumb{position:relative;display:block;border:var(--thin-border);background:var(--color-text);overflow:hidden;padding:0}
+	.ibs-scenario-thumb .ibs-thumb-map{display:block;width:100%;height:auto}
+	.ibs-thumb-map>rect{fill:#f8fafb;stroke:#555;stroke-width:1}
+	.ibs-thumb-grid path{fill:none;stroke:#c4c9cc;stroke-width:.6}
+	.ibs-thumb-coast{fill:none;stroke:#7b929c;stroke-width:1.1;opacity:.8}
+	.ibs-thumb-axis{fill:#b2483e;stroke:#fff;stroke-width:.5}
+	.ibs-thumb-allies{fill:#2d6f94;stroke:#fff;stroke-width:.5}
+	.ibs-thumb-id{position:absolute;left:0;right:0;bottom:0;padding:.08em 0;background:rgba(255,255,255,.86);color:#111;font-size:.56em;line-height:1.1;text-align:center;letter-spacing:.02em}
+	.ibs-scenario-detail{margin-top:.6em;border-top:1px solid #999;padding-top:.5em;min-height:8em}
+	.ibs-scenario-detail-head{display:flex;align-items:center;gap:.5em;margin-bottom:.35em}
+	.ibs-scenario-detail-head strong{font-size:.95em;line-height:1.3}
+	.ibs-scenario-detail p{margin:.25em 0 .5em;font-size:.82em;line-height:1.45}
+	.ibs-scenario-setup-label{font-size:.78em;font-weight:700;color:var(--color-accent)}
+	.ibs-scenario-preview{width:100%;margin:.45em 0 0;padding:.3em;border:var(--thin-border);background:var(--color-text);box-shadow:var(--drop-shadow)}
+	.ibs-scenario-preview-map{position:relative;overflow:hidden;line-height:0}
+	.ibs-scenario-preview .ibs-thumb-id{display:none}
+	.ibs-scenario-preview-caption{display:flex;justify-content:space-between;gap:.4em;margin-top:.25em;font-size:.82em;line-height:1.3}
+	.ibs-scenario-preview-caption strong{font-weight:700}
+	.ibs-scenario-preview-caption span{color:#555;white-space:nowrap}
+	@media(max-width:760px){.ibs-scenario-cards{grid-template-columns:1fr;max-height:14em}}
+</style>
+<script src="../iron-bottom-sound/scenario-thumbs.js?v=1" defer></script>
+<script src="../iron-bottom-sound/scenario-info.js?v=1" defer></script>
+<script src="../iron-bottom-sound/modules/opponent-options.js?v=1" defer></script>
+<script src="../iron-bottom-sound/assets/pve-benchmark.js?v=1" defer></script>
+<script src="../iron-bottom-sound/create.js?v=5" defer></script>

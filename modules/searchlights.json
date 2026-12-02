@@ -1,0 +1,11 @@
+{
+  "rule_id": "IBS-R-09.4",
+  "before_1928": {
+    "axis": 10,
+    "allies": 12
+  },
+  "from_1928": {
+    "axis": 14,
+    "allies": 12
+  }
+}

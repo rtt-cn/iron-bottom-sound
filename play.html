@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>海战基础</title>
+	<link rel="stylesheet" href="../fonts/fonts.css">
+	<link rel="stylesheet" href="../common/client.css">
+	<link rel="stylesheet" href="play.css?v=9">
+	<script defer src="../common/client.js"></script>
+	<script defer src="data.js"></script>
+	<script defer src="modules/hex.js"></script>
+	<script defer src="assets/ship-art.js"></script>
+	<script defer src="play.js?v=9"></script>
+	<script defer src="board-ui.js?v=8"></script>
+	<script defer src="ship-inspector.js?v=7"></script>
+</head>
+<body>
+	<header>
+		<div id="toolbar"><details><summary aria-label="对局菜单"><img src="../images/cog.svg" alt=""></summary><menu id="mainmenu"></menu></details></div>
+		<div id="prompt" aria-live="polite"></div>
+		<div id="actions"></div>
+	</header>
+	<aside><div id="roles"></div><div id="log"></div></aside>
+	<div id="board_workspace">
+		<nav id="board_tools" aria-label="海图工具"></nav>
+		<main data-min-zoom="0.3" data-max-zoom="3">
+			<div id="mapwrap" data-fit="both"><div id="map"></div></div>
+		</main>
+		<section id="movement_replay" aria-label="同步移动回看" hidden></section>
+	</div>
+	<div id="ship_portrait_backdrop" aria-hidden="true"><img id="ship_portrait_image" alt="" hidden></div>
+	<section id="command_panel" aria-label="对局命令"></section>
+	<dialog id="turn_report" aria-labelledby="turn_report_title"></dialog>
+</body>
+</html>
